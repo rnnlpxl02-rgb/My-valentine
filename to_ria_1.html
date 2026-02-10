@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --bg: #000000;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Moving Pink Hearts */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            color: var(--pink);
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px var(--pink));
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px var(--pink);
+            z-index: 10;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            position: relative;
+            height: 60px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border: 1px solid var(--pink);
+            border-radius: 2px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #yesBtn {
+            background-color: var(--pink);
+            color: white;
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        #noBtn {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #444;
+            position: absolute;
+        }
+
+        /* Minimalist Music Button */
+        #music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: 0.3s;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="14.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-btn" onclick="toggleMusic()">♪</div>
+
+    <div id="main-container">
+        <h1 id="question">Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Heart Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        let heartInterval = setInterval(createHeart, 400);
+
+        // Runaway No Button
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Celebration
+        function celebrate() {
+            document.getElementById('question').innerHTML = "I knew you'd say yes.";
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Speed up hearts
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeart, 100);
+
+            // Attempt to play music
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => {
+                console.log("Music blocked - click the ♪ icon manually.");
+            });
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            return music.paused ? music.play() : music.pause();
+        }
+    </script>
+</body>
+</html>
