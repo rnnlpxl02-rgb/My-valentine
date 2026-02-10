@@ -23,7 +23,7 @@
             text-align: center;
         }
 
-        /* Moving Pink Hearts */
+      
         .heart {
             position: fixed;
             top: -10vh;
@@ -82,7 +82,7 @@
             position: absolute;
         }
 
-        /* Minimalist Music Button */
+        
         #music-btn {
             position: fixed;
             bottom: 30px;
@@ -113,7 +113,7 @@
     </div>
 
     <script>
-        // Heart Animation
+     
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
@@ -125,7 +125,7 @@
         }
         let heartInterval = setInterval(createHeart, 400);
 
-        // Runaway No Button
+        
         function moveButton() {
             const noBtn = document.getElementById('noBtn');
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
@@ -135,16 +135,16 @@
             noBtn.style.top = y + 'px';
         }
 
-        // Celebration
+        
         function celebrate() {
             document.getElementById('question').innerHTML = "I knew you'd say yes.";
             document.querySelector('.buttons').style.display = 'none';
             
-            // Speed up hearts
+           
             clearInterval(heartInterval);
             heartInterval = setInterval(createHeart, 100);
 
-            // Attempt to play music
+            
             const music = document.getElementById('bgMusic');
             music.play().catch(() => {
                 console.log("Music blocked - click the ♪ icon manually.");
@@ -157,4 +157,5 @@
         }
     </script>
 </body>
+
 </html>
